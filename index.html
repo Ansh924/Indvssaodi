@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Opening Network Stream Player…</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-50 flex items-center justify-center relative overflow-hidden">
+  <!-- Subtle gradient background glow -->
+  <div class="pointer-events-none absolute inset-0 opacity-60">
+    <div class="absolute -top-32 -left-28 h-72 w-72 bg-emerald-500/20 blur-3xl rounded-full"></div>
+    <div class="absolute -bottom-40 -right-24 h-80 w-80 bg-cyan-500/20 blur-3xl rounded-full"></div>
+  </div>
+
+  <main class="relative w-full max-w-xl px-4 sm:px-6 py-10">
+    <section class="bg-slate-900/80 border border-slate-800/80 rounded-3xl shadow-2xl shadow-slate-950/70 backdrop-blur-xl p-6 sm:p-8 flex flex-col items-stretch gap-6">
+      <!-- Header -->
+      <header class="flex items-start gap-4">
+        <div class="relative h-12 w-12 shrink-0">
+          <div class="absolute inset-0 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center">
+            <div class="h-6 w-6 rounded-xl bg-gradient-to-tr from-emerald-400 to-cyan-300 flex items-center justify-center shadow-lg shadow-emerald-500/40">
+              <span class="h-2.5 w-2.5 rounded-[6px] bg-slate-950"></span>
+            </div>
+          </div>
+          <div class="absolute -inset-2 rounded-3xl bg-emerald-500/10 blur-md animate-pulse"></div>
+        </div>
+
+        <div class="flex-1 min-w-0">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-emerald-300/80 mb-1">Anshit Singh · Live Cricket Stream</p>
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">IND vs SA · 1st ODI</h1>
+          <p class="mt-2 text-sm sm:text-base text-slate-300 leading-snug">
+            Your Hotstar match stream is being passed directly to the <span class="font-medium text-emerald-300">Network Stream (Video) Player</span> app on this device.
+          </p>
+        </div>
+      </header>
+
+      <!-- Progress & status -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span id="statusLabel">Preparing secure intent link8</span>
+          <span class="inline-flex items-center gap-1">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Auto-open in <span id="countdown" class="font-medium text-emerald-300 ml-1">5</span>s
+          </span>
+        </div>
+
+        <div class="w-full bg-slate-800/80 rounded-full h-2 overflow-hidden">
+          <div id="progressBar" class="h-2 bg-gradient-to-r from-emerald-400 via-cyan-300 to-emerald-300 rounded-full transition-all duration-300 ease-out" style="width: 10%"></div>
+        </div>
+
+        <p id="statusText" class="text-xs sm:text-sm text-slate-400">
+          Attempting to open the Network Stream Player app automatically8 You can also start it manually below.
+        </p>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-col gap-3 mt-1">
+        <button
+          id="openNowBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-3 rounded-2xl bg-emerald-500 text-slate-950 font-medium py-3 px-4 text-sm sm:text-[15px] shadow-xl shadow-emerald-500/40 hover:bg-emerald-400 active:bg-emerald-500/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 transition group"
+        >
+          <span class="relative flex h-5 w-5 items-center justify-center">
+            <span class="absolute inline-flex h-5 w-5 rounded-full bg-emerald-900/40 opacity-80"></span>
+            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-slate-950"></span>
+          </span>
+          <span class="flex flex-col items-start leading-tight">
+            <span>Open in Player app</span>
+            <span class="text-[10px] uppercase tracking-[0.18em] text-emerald-950/80 group-hover:text-emerald-900">Tap if it doesn't open automatically</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Helper text -->
+      <div class="mt-1 space-y-1.5 text-[11px] leading-relaxed text-slate-500">
+        <p>
+          This launcher page instantly forwards your Hotstar stream to the installed <span class="text-slate-300">Network Stream (Video) Player</span>
+          app on this device using an Android <span class="text-slate-300">intent://</span> link.
+        </p>
+        <p>
+          You can let it auto-open, or simply tap <span class="text-slate-300">"Open in Player app"</span> to jump into playback right away.
+        </p>
+      </div>
+    </section>
+
+    <!-- Branding footer -->
+    <div class="mt-4 text-[10px] tracking-[0.22em] uppercase text-slate-500 text-center">
+      Designed by <span class="text-emerald-300">Anshit Singh</span>
+    </div>
+  </main>
+
+  <script>
+    const INTENT_URL = "intent://jcevents.hotstar.com/bpk-tv/f0e3e64ae415771d8e460317ce97aa5e/Fallback/index2.m3u8?|Cookie=hdntl=exp=1764498609~acl=/*~id=959a0e3e005f1921219a6b03bfb8adb0~data=hdntl~hmac=136563cec14011073cfe05cc5f9c773caf63efc13eac1fd73be39eabaf26acc2&Origin=https://www.hotstar.com&Referer=https://www.hotstar.com/&User-Agent=Hotstar;in.startv.hotstar/25.02.24.8.11169%20(Android/15)#Intent;scheme=https;package=com.genuine.leone;end";
+
+    const openNowBtn = document.getElementById("openNowBtn");
+    const statusText = document.getElementById("statusText");
+    const countdownEl = document.getElementById("countdown");
+    const progressBar = document.getElementById("progressBar");
+
+    function openIntent() {
+      try {
+        window.location.href = INTENT_URL;
+      } catch (e) {
+        console.error("Intent redirect failed", e);
+      }
+    }
+
+    openNowBtn.addEventListener("click", function () {
+      statusText.textContent = "Opening Network Stream Player…";
+      openIntent();
+    });
+
+    // Auto-redirect with a short countdown and animated progress
+    let remaining = 5; // seconds
+    countdownEl.textContent = remaining;
+
+    function updateProgress() {
+      const percent = ((5 - remaining) / 5) * 100;
+      progressBar.style.width = Math.max(10, percent) + "%";
+    }
+
+    updateProgress();
+
+    const timer = setInterval(() => {
+      remaining -= 1;
+      if (remaining <= 0) {
+        clearInterval(timer);
+        statusText.textContent = "Trying to open the Network Stream Player app now…";
+        progressBar.style.width = "100%";
+        openIntent();
+      } else {
+        countdownEl.textContent = remaining;
+        updateProgress();
+      }
+    }, 1000);
+
+    // Attempt immediate open on load (to match your original logic)
+    window.addEventListener("load", () => {
+      openIntent();
+    });
+  </script>
+</body>
+  </html>
